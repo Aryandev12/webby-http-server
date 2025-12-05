@@ -45,9 +45,15 @@ std::string HttpRequest::readHtmlFile(const std::string &path){
     //TODO
     //ab html file me se content read krna hai.
     //iske liye hume fstream use krna padega.
-    std::string filename = path.substr(1,path.length());
+    std::string filename ;
+    if(path == "/"){
+        filename = "index.html";
+    }else{
+            filename = path.substr(1);
+    }
+    
    
-    std::ifstream file("../"+filename); //ifstream used for reading file if exists.
+    std::ifstream file("../public/"+filename, std::ios::binary); //ifstream used for reading file if exists.
     int flag=0;
     if(!file){
         flag=1;
@@ -67,12 +73,16 @@ std::string HttpRequest::readHtmlFile(const std::string &path){
     return "";
 }
 std::string HttpRequest::getMimeType(const std::string &path){
+    if(path == "/" || path.find(".") == std::string::npos){
+        return "text/html";
+    }
     std::map<std::string, std::string> mimeTypes = {
         {"html","text/html"},
         {"css","text/css"},
         {"js","text/javascript"},
         {"jpg","image/jpeg"},
-        {"png","image/png"}
+        {"png","image/png"},
+        {"ico", "image/x-icon"}
     };
     std::string fileExtension = path.substr(path.find_last_of(".") + 1);
     // std::cout<<fileExtension<<std::endl;

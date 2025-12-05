@@ -11,7 +11,7 @@ public:
       std:: string path;
       std::map<std::string, std::string> headers;
       void parseRequest(const std::string& rawRequest);
-      
+      std::string readBinaryFile(const std::string &path);
       std::string readHtmlFile(const std::string &path);
       std::string getMimeType(const std::string &path);
 };
